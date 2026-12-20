@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d2b">
+  <title>Samyar World | دنیای سامیار</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <img src="hero-banner.png" alt="بنر دنیای سامیار با تم بازی‌های بلوکی" class="hero-art">
+    <div class="hero-copy">
+      <span class="eyebrow">PLAY • CREATE • EXPLORE</span>
+      <h1>SAMYAR <b>WORLD</b></h1>
+      <p>دنیای بازی‌ها، عکس‌ها و ماجراجویی‌های سامیار</p>
+      <a class="primary" href="#gallery">دیدن گالری <span>←</span></a>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="#home">خانه</a><a href="#about">درباره سامیار</a><a href="#gallery">گالری</a><a href="#videos">ویدیوها</a>
+    <button id="adminOpen" class="outline">ورود مدیر</button>
+  </nav>
+
+  <main id="home">
+    <section class="intro panel" id="about">
+      <div>
+        <span class="tag">PLAYER 01</span>
+        <h2>سلام! به دنیای سامیار خوش اومدی 👾</h2>
+        <p>اینجا گوشه‌ای از لحظه‌های بازی، عکس‌ها و ویدیوهای موردعلاقه سامیار رو می‌بینی.</p>
+        <p class="muted">این سایت توسط خانواده مدیریت می‌شود؛ برای حفظ امنیت، اطلاعات شخصی و مکان زندگی منتشر نمی‌شود.</p>
+      </div>
+      <div class="pixel" aria-hidden="true">🎮</div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-head"><div><span class="tag">SCREENSHOTS & MEMORIES</span><h2>گالری سامیار</h2></div><span class="count" id="photoCount">۰ مورد</span></div>
+      <div id="galleryGrid" class="grid"><div class="empty">هنوز عکسی اضافه نشده. به‌زودی اینجا پر از ماجراجویی می‌شه! ✨</div></div>
+    </section>
+
+    <section class="section" id="videos">
+      <div class="section-head"><div><span class="tag">WATCH & ENJOY</span><h2>ویدیوهای سامیار</h2></div></div>
+      <div id="videoGrid" class="grid"><div class="empty">ویدیویی ثبت نشده است.</div></div>
+    </section>
+  </main>
+
+  <footer><span>⭐ SAMYAR WORLD</span><span>ساخته‌شده با کلی انرژی و عشق 💜</span></footer>
+
+  <dialog id="adminDialog">
+    <form method="dialog" class="dialog-top"><h2>پنل خانواده</h2><button class="x" aria-label="بستن">×</button></form>
+    <div id="authArea">
+      <p class="muted">برای افزودن عکس و ویدیو، با حساب مدیر وارد شوید.</p>
+      <label>ایمیل مدیر<input id="email" type="email" autocomplete="username" placeholder="admin@example.com"></label>
+      <label>رمز عبور<input id="password" type="password" autocomplete="current-password" placeholder="رمز حساب"></label>
+      <button id="loginBtn" class="primary full" type="button">ورود</button>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+    </div>
+    <div id="uploadArea" hidden>
+      <p class="success">وارد شدید. فایل‌ها پس از انتشار برای همه قابل مشاهده خواهند بود.</p>
+      <label>عنوان<input id="caption" maxlength="90" placeholder="مثلاً ماجراجویی امروز"></label>
+      <label>نوع محتوا<select id="kind"><option value="photo">عکس</option><option value="video">ویدیو</option></select></label>
+      <label>انتخاب فایل<input id="fileInput" type="file" accept="image/*,video/mp4,video/webm,video/quicktime"></label>
+      <button id="uploadBtn" class="primary full" type="button">انتشار در سایت</button>
+      <p id="uploadMessage" class="message" aria-live="polite"></p>
+      <button id="logoutBtn" class="outline full" type="button">خروج از حساب</button>
+    </div>
+    <p class="tiny">نکته: پنل فقط پس از راه‌اندازی Supabase و ساخت حساب مدیر فعال می‌شود.</p>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
